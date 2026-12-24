@@ -16,18 +16,18 @@ collect (Play Store, names removed)
 
 Sign-in is deliberately simple: three fixed accounts, checked by the server on every request.
 
-| Account | Default password | Sees and does |
+| Account | Password | Sees and does |
 |---|---|---|
 | `admin` | `admin@123` | Everything, including the activity log, full re-runs and deleting backlog items |
 | `prod` (product manager) | `prod@123` | Home (fetch and run), top 5, all review pages, reply approval, backlog: write notes and acceptance and rejection criteria, approve for dev, accept or send back |
 | `dev` | `dev@123` | Backlog board only, and only items the PM approved; can comment, start work and mark completed |
 
-Change the passwords with the `ADMIN_PASSWORD`, `PROD_PASSWORD` and `DEV_PASSWORD` variables. The defaults are public in this README, so set them before sharing a link.
+These are fixed in `USERS` in `server.py` for local demo use; they are not read from `.env`. Anyone who can see this repo can sign in to a deployed copy, so change them in `server.py` before sharing a public link.
 
 ## Home: fetch and analyse in batches
 
 1. Fetch the newest 100, 200 or 500 SD Live reviews, optionally with low-rated reviews of chosen similar apps.
-2. Triage without AI: a review of 3 words or fewer with none of the `workspace.risk_words` in `config.yaml` is routine and is tagged by rule. In testing, 139 of 250 fetched reviews were routine, so they cost no tokens.
+2. Triage without AI: a review is routine only if it is rated 4 or 5 stars, has 3 words or fewer and contains none of the `workspace.risk_words` in `config.yaml`. Routine reviews are tagged by rule and cost no tokens; every 1 to 3 star review goes to the AI.
 3. Run the pipeline: the rest go to the AI 5, 10 or 20 at a time, with live progress and a stop button, then grouping, ranking and reply drafts. The run replaces the current analysis; the previous one is copied to `data/runs/<time>/` and reply decisions are kept.
 
 `app.py` (Streamlit) is the older single-file dashboard, kept as a local fallback.
@@ -53,7 +53,7 @@ For UI work, run `npm run dev` in `web/` (http://localhost:5173); it forwards `/
 One service from this repo; the `Dockerfile` builds the React app and serves it with the API. `railway.json` points Railway at it.
 
 1. Push the repo to GitHub (`.env` is git-ignored; never commit keys). Create a Railway project from the repo.
-2. Variables: `GEMINI_API_KEY` (or the key for your provider), plus `ADMIN_PASSWORD`, `PROD_PASSWORD` and `DEV_PASSWORD`.
+2. Variables: `GEMINI_API_KEY` (or the key for your provider). The login passwords are in `server.py`.
 3. Add a volume mounted at `/app/data`. It holds the analysis, reply decisions and the backlog (`backlog.json`), so they survive redeploys. On first boot the server copies `data_seed/` into it. No database is needed: one service writes small JSON and CSV files. Use a database only if you run more than one replica.
 4. Generate a domain under Settings, Networking.
 

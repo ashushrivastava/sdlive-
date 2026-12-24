@@ -4,7 +4,7 @@
   railway:  uvicorn server:app --host 0.0.0.0 --port $PORT
 
 Login is deliberately simple: three fixed accounts (admin, prod, dev), checked on every request from the
-X-User and X-Password headers. Passwords can be changed with ADMIN_PASSWORD, PROD_PASSWORD, DEV_PASSWORD.
+X-User and X-Password headers. The passwords are fixed in USERS below (local demo use).
   admin: everything.  prod (product manager): reviews, analysis, replies, backlog.  dev: approved backlog only.
 Nothing in this API posts to any store: approved replies are only saved to data/replies.csv.
 """
@@ -33,9 +33,9 @@ LOCK = DATA / "run.lock"
 LOG = DATA / "run_log.txt"
 RANK_LOG = DATA / "rank_log.txt"
 USERS = {  # username -> (password, role)
-    "admin": (os.environ.get("ADMIN_PASSWORD", "admin@123"), "admin"),
-    "prod": (os.environ.get("PROD_PASSWORD", "prod@123"), "pm"),
-    "dev": (os.environ.get("DEV_PASSWORD", "dev@123"), "dev"),
+    "admin": ("admin@123", "admin"),
+    "prod": ("prod@123", "pm"),
+    "dev": ("dev@123", "dev"),
 }
 ROLE_LABEL = {"admin": "Admin", "pm": "Product manager", "dev": "Developer"}
 WS = DATA / "workspace"

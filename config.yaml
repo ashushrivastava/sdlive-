@@ -1,0 +1,82 @@
+# Everything a reviewer might ask you to change live is in this file.
+# Edit, then re-run:  python run_all.py   (or press "Re-run" in the app)
+
+provider: gemini                # gemini | groq | anthropic
+model: gemini-2.5-flash         # gemini: gemini-2.5-flash ; groq: openai/gpt-oss-20b ; anthropic: claude-opus-5-6
+thinking_budget: 0              # gemini: no hidden reasoning tokens for simple labelling (fast, cheap)
+reasoning_effort: low           # tagging is simple classification; low effort is enough
+batch_size: 50                  # reviews per tagging call (fewer calls = fewer requests against daily limits)
+workers: 1                      # parallel calls; raise on a paid tier
+cluster_split_by_issue_type: false   # true for small-context / low TPM providers (Groq free tier)
+reply_batch_size: 40
+min_tokens_headroom: 6500       # wait for the per-minute token window to refill below this
+min_seconds_between_calls: 7    # free-tier pacing (<10 requests/min); 55 for Groq free tier; 0 on paid tiers
+
+# $ per 1M tokens (input, output), used for the cost estimate. Groq prices from console.groq.com/docs/models,
+# read 2026-12-24 (page is undated, so treat as indicative). This run itself was on the free tier ($0).
+price_per_million:
+  gemini-2.5-flash: [0.30, 2.50]   # UNVERIFIED: not listed on Google's pricing page on 2026-12-24
+  openai/gpt-oss-120b: [0.33, 0.71]
+  openai/gpt-oss-20b: [0.17, 0.36]
+  claude-opus-5-6: [4.00, 20.00]
+  claude-sonnet-5-6: [2.00, 10.00]
+  claude-haiku-5-5: [0.10, 0.50]
+
+collect:
+  primary_app: com.sportsdunia_app        # SD Live: Sports Scores & News
+  country: in
+  lang: en
+  max_reviews: 3000
+  # Which reviews go to the AI. Short 5-star "nice app" reviews carry no product signal.
+  include_all_ratings_at_or_below: 4
+  include_5_star_min_words: 6
+  max_5_star_sample: 40                   # random (fixed seed) sample of those, to fit the free-tier daily token budget
+  # Optional top-up from similar apps if SD Live has too few reviews
+  # SD Live has few real complaints, so we add low-rated reviews of similar apps (category pain points).
+  similar_apps: [com.cricbuzz.android, in.cricketexchange.app.cricketexchange, com.july.cricinfo, com.sofascore.results]
+  similar_app_max_rating: 3
+  similar_app_min_words: 6
+  similar_app_count: 60                   # per app
+
+taxonomy:
+  issue_type: [bug_crash, performance_speed, score_accuracy_delay, notifications, ads, rewards_coins,
+               ui_ux, missing_feature, content_quality, login_account, praise, spam_irrelevant, other]
+  feature: [live_score, commentary, notifications, rewards_coins, news, video_highlights, fantasy_prediction,
+            match_schedule, stats_player_info, login_account, app_general, none]
+  sport: [cricket, football, both, other, unspecified]
+  severity:
+    critical: "App unusable, crash on open, data loss, money/rewards lost, possible fraud or legal risk"
+    high: "Core feature (live score, notifications) broken or wrong for many matches"
+    medium: "Annoying but app still usable: slowness, ads, UI confusion, missing feature"
+    low: "Minor suggestion, cosmetic, or general comment"
+    none: "Praise or no actionable content"
+
+ranking:
+  # score = sum over reviews of severity_weight * recency_weight * rating_weight ; then cluster score
+  severity_weight: {critical: 8, high: 5, medium: 3, low: 1, none: 0}
+  recency_half_life_days: 60      # a review loses half its weight every 60 days
+  rating_weight: {1: 1.5, 2: 1.3, 3: 1.1, 4: 1.0, 5: 0.8}
+  source_weight: {sd_live: 1.0, similar_app: 0.4}   # competitor reviews are indirect evidence
+  competitor_cap: 1.0             # competitor pain can add at most 1x the SD Live pain (confirms, never creates)
+  not_actionable: [other, praise, spam_irrelevant]  # groups dominated by these can't be top actions
+  min_cluster_size: 2
+  min_sd_live_reviews: 1          # an action must be backed by at least one SD Live review
+  top_n: 5
+
+replies:
+  # A reply is drafted when the review needs one. Nothing is ever posted.
+  draft_for_severity: [critical, high, medium]
+  draft_for_ratings_at_or_below: 3
+  brand_voice: "Friendly, short (under 60 words), apologetic when we failed, no promises of dates, no blame on the user, English unless the review is in Hindi/Hinglish (then reply in simple Hinglish)."
+
+# Home page workspace: fetch the latest reviews, triage without AI, then analyse in small batches.
+workspace:
+  fetch_options: [100, 200, 500]          # SD Live: newest N reviews
+  competitor_options: [10, 25, 50]        # per similar app: newest low-rated reviews with some detail
+  batch_options: [5, 10, 20]
+  default_batch: 10
+  # Routine (no AI call): this short, with none of the risk words below. Saves tokens on "nice app", "good".
+  routine_max_words: 3
+  risk_words: [fraud, scam, fake, cheat, money, refund, paid, payment, withdraw, coin, reward, crash, hang,
+               freeze, stuck, slow, lag, late, delay, wrong, bug, error, ads, add, login, otp, notification,
+               battery, uninstall, worst, not working, band, bekar, bakwas, dhoka, paisa, ganda]

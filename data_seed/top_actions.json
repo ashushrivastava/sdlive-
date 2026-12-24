@@ -1,0 +1,493 @@
+[
+  {
+    "cluster_id": "C13",
+    "name": "App Fraud or Scam Accusations",
+    "action": "Investigate reward payout and verification processes to resolve user trust and fraud concerns.",
+    "reviews": 3,
+    "score": 20.13,
+    "sd_live_pain": 20.13,
+    "competitor_pain": 0.0,
+    "competitor_pain_used": 0.0,
+    "dominant_issue": "rewards_coins",
+    "worst_severity": "critical",
+    "severity_mix": {
+      "critical": 3
+    },
+    "sd_live_reviews": 3,
+    "similar_app_reviews": 0,
+    "avg_rating": 1.0,
+    "thumbs_up": 1,
+    "latest": "2026-12-18",
+    "features": [
+      "rewards_coins",
+      "app_general"
+    ],
+    "sports": [
+      "unspecified"
+    ],
+    "review_ids": [
+      "r_22fadf9285",
+      "r_c6be0b4333",
+      "r_758a5da4f3"
+    ],
+    "share_of_pain": 29.7,
+    "eligible": true,
+    "rank": 1,
+    "why": "SD Live pain 20.13 from 3 SD Live reviews, plus 0.0 confirmed by 0 similar-app reviews (competitor pain 0.0, capped at 1.0x SD Live). Worst severity critical, avg 1.0 stars, latest 2026-12-18. Severity mix: {'critical': 3}.",
+    "evidence": [
+      {
+        "review_id": "r_22fadf9285",
+        "source": "sd_live",
+        "app": "com.sportsdunia_app",
+        "rating": 1,
+        "date": "2026-12-18",
+        "severity": "critical",
+        "text": "I am unable to manage new app it is fraud"
+      },
+      {
+        "review_id": "r_c6be0b4333",
+        "source": "sd_live",
+        "app": "com.sportsdunia_app",
+        "rating": 1,
+        "date": "2026-10-25",
+        "severity": "critical",
+        "text": "frod app"
+      },
+      {
+        "review_id": "r_758a5da4f3",
+        "source": "sd_live",
+        "app": "com.sportsdunia_app",
+        "rating": 1,
+        "date": "2026-08-24",
+        "severity": "critical",
+        "text": "rupiya app iska parechar kar raha hai froud hai yaha app"
+      }
+    ]
+  },
+  {
+    "cluster_id": "C03",
+    "name": "Excessive and Intrusive Ads",
+    "action": "Reduce ad frequency, optimize full-screen ad placement, and offer reasonable subscription pricing to remove ads.",
+    "reviews": 84,
+    "score": 13.52,
+    "sd_live_pain": 6.76,
+    "competitor_pain": 131.77,
+    "competitor_pain_used": 6.76,
+    "dominant_issue": "ads",
+    "worst_severity": "critical",
+    "severity_mix": {
+      "medium": 74,
+      "critical": 8,
+      "high": 2
+    },
+    "sd_live_reviews": 3,
+    "similar_app_reviews": 81,
+    "avg_rating": 1.35,
+    "thumbs_up": 298,
+    "latest": "2026-12-23",
+    "features": [
+      "app_general",
+      "live_score"
+    ],
+    "sports": [
+      "unspecified",
+      "cricket"
+    ],
+    "review_ids": [
+      "r_2bd6c50797",
+      "r_2d1416f7a9",
+      "r_0c2013cd55",
+      "r_8a816ec265",
+      "r_40fbeb1b86",
+      "r_9c65cc6ebd",
+      "r_3a54545a75",
+      "r_a06021283e",
+      "r_de10e74010",
+      "r_94b6e02041",
+      "r_3d920b3cb9",
+      "r_f0cf1b121e",
+      "r_58a7d98ad2",
+      "r_f5538c489b",
+      "r_2b078b7676",
+      "r_9fa6777070",
+      "r_b91a2855e1",
+      "r_c6221ef3ef",
+      "r_c46d42ed9b",
+      "r_082b53dbe0",
+      "r_61352bc5b7",
+      "r_e7f7d1a355",
+      "r_a69aa088b0",
+      "r_0fa5d1eea7",
+      "r_e57ace1cfc",
+      "r_64e3760c22",
+      "r_e59ab97c20",
+      "r_26c74f077e",
+      "r_2063deeb1a",
+      "r_b45a22bcdb",
+      "r_8df20f3cd7",
+      "r_c2bf03ee30",
+      "r_2bf041a38f",
+      "r_0d341d39fb",
+      "r_a4a625aaa1",
+      "r_cc4d3e1dd0",
+      "r_22c3de1927",
+      "r_3287207274",
+      "r_4a76ada3dc",
+      "r_5f0f6e9bd2",
+      "r_9a3fdca484",
+      "r_fc05b29ba9",
+      "r_2a6efb236c",
+      "r_e75fe34a30",
+      "r_9192cb536d",
+      "r_a262edc7e2",
+      "r_85e8b6249e",
+      "r_189a88576f",
+      "r_c8299ab1b5",
+      "r_b44bca99c7",
+      "r_782f656881",
+      "r_df30f1c08f",
+      "r_eb5f202ab0",
+      "r_733bf60e52",
+      "r_abedfe3de5",
+      "r_a3e8382c16",
+      "r_7bd267bed4",
+      "r_0638c6d369",
+      "r_c01f395d48",
+      "r_2cf9dbc01d",
+      "r_5beb41b2ea",
+      "r_c6cef6d01f",
+      "r_1b07d395c5",
+      "r_3f50814c45",
+      "r_35048253f2",
+      "r_649316cdfb",
+      "r_52f9a0b5d4",
+      "r_037173d351",
+      "r_5c21f9cbe4",
+      "r_51a2bb322c",
+      "r_5f2b3a7d35",
+      "r_54984b899a",
+      "r_e9ff4b19b3",
+      "r_76d98533ba",
+      "r_b608fb2cb3",
+      "r_6f05527034",
+      "r_1d1958ceb3",
+      "r_9d82f8f343",
+      "r_0dc836f60a",
+      "r_a9b33be272",
+      "r_7e39b0bfed",
+      "r_d6fed79b6f",
+      "r_e7b7b9a5f6",
+      "r_2a448ca8fd"
+    ],
+    "share_of_pain": 19.9,
+    "eligible": true,
+    "rank": 2,
+    "why": "SD Live pain 6.76 from 3 SD Live reviews, plus 6.76 confirmed by 81 similar-app reviews (competitor pain 131.77, capped at 1.0x SD Live). Worst severity critical, avg 1.35 stars, latest 2026-12-23. Severity mix: {'medium': 74, 'critical': 8, 'high': 2}.",
+    "evidence": [
+      {
+        "review_id": "r_2bd6c50797",
+        "source": "similar_app",
+        "app": "com.sofascore.results",
+        "rating": 1,
+        "date": "2026-12-06",
+        "severity": "critical",
+        "text": "Riddled with ads you can't move. Well done team. You may as well just take it off the store and the Internet."
+      },
+      {
+        "review_id": "r_2d1416f7a9",
+        "source": "similar_app",
+        "app": "com.cricbuzz.android",
+        "rating": 1,
+        "date": "2026-12-04",
+        "severity": "critical",
+        "text": "it always leads to some unexpected add and automatically started the downloading of an unwanted app"
+      },
+      {
+        "review_id": "r_0c2013cd55",
+        "source": "similar_app",
+        "app": "com.sofascore.results",
+        "rating": 1,
+        "date": "2026-12-04",
+        "severity": "critical",
+        "text": "Ads are so annoying, the app became unusable because of the ads that pop up every second, I have deleted the app."
+      },
+      {
+        "review_id": "r_8a816ec265",
+        "source": "similar_app",
+        "app": "in.cricketexchange.app.cricketexchange",
+        "rating": 1,
+        "date": "2026-12-03",
+        "severity": "critical",
+        "text": "itana ads dare hain ki score update nahi hote adsa dekneke baad score update hore 100% u lose customer i will uninstall it good bye I am going to cric guru pe"
+      },
+      {
+        "review_id": "r_40fbeb1b86",
+        "source": "similar_app",
+        "app": "in.cricketexchange.app.cricketexchange",
+        "rating": 1,
+        "date": "2026-11-30",
+        "severity": "critical",
+        "text": "adds one minute 2 aatha hai matches ads nahi adds me match dikhatha hai a crex nahi adscrex hai ithna adds my kisi site me nahi dikha worst app"
+      },
+      {
+        "review_id": "r_9c65cc6ebd",
+        "source": "similar_app",
+        "app": "in.cricketexchange.app.cricketexchange",
+        "rating": 1,
+        "date": "2026-11-30",
+        "severity": "critical",
+        "text": "very bad, bina adds ke to start hi nhi hota or bs loading krta rehta h 10 baar restart kro"
+      },
+      {
+        "review_id": "r_3a54545a75",
+        "source": "sd_live",
+        "app": "com.sportsdunia_app",
+        "rating": 1,
+        "date": "2026-12-05",
+        "severity": "medium",
+        "text": "good add"
+      },
+      {
+        "review_id": "r_a06021283e",
+        "source": "similar_app",
+        "app": "in.cricketexchange.app.cricketexchange",
+        "rating": 1,
+        "date": "2026-11-29",
+        "severity": "critical",
+        "text": "wrost app multiple adds and distrub for every second adds wrost app don't download"
+      }
+    ]
+  },
+  {
+    "cluster_id": "C06",
+    "name": "App Slowness and Performance Lags",
+    "action": "Optimize app performance, reduce startup loading times, and improve server response speed.",
+    "reviews": 14,
+    "score": 8.38,
+    "sd_live_pain": 4.19,
+    "competitor_pain": 15.49,
+    "competitor_pain_used": 4.19,
+    "dominant_issue": "performance_speed",
+    "worst_severity": "high",
+    "severity_mix": {
+      "medium": 13,
+      "high": 1
+    },
+    "sd_live_reviews": 2,
+    "similar_app_reviews": 12,
+    "avg_rating": 1.79,
+    "thumbs_up": 9,
+    "latest": "2026-12-22",
+    "features": [
+      "app_general",
+      "live_score"
+    ],
+    "sports": [
+      "unspecified",
+      "cricket"
+    ],
+    "review_ids": [
+      "r_1a0467fb4e",
+      "r_f9fd2a0fb3",
+      "r_0c05b2254a",
+      "r_bab7369388",
+      "r_f4005de925",
+      "r_9d48ab96c6",
+      "r_df36f4a0d5",
+      "r_a580cff2e3",
+      "r_d1f7204c72",
+      "r_ae4d1769f2",
+      "r_08fb5dfcd8",
+      "r_03504d13a1",
+      "r_c598fdd8d2",
+      "r_dfebf96ead"
+    ],
+    "share_of_pain": 12.3,
+    "eligible": true,
+    "rank": 3,
+    "why": "SD Live pain 4.19 from 2 SD Live reviews, plus 4.19 confirmed by 12 similar-app reviews (competitor pain 15.49, capped at 1.0x SD Live). Worst severity high, avg 1.79 stars, latest 2026-12-22. Severity mix: {'medium': 13, 'high': 1}.",
+    "evidence": [
+      {
+        "review_id": "r_1a0467fb4e",
+        "source": "sd_live",
+        "app": "com.sportsdunia_app",
+        "rating": 1,
+        "date": "2026-12-16",
+        "severity": "medium",
+        "text": "Not responsive app make it responsive I will download again it's best app butb"
+      },
+      {
+        "review_id": "r_f9fd2a0fb3",
+        "source": "similar_app",
+        "app": "com.july.cricinfo",
+        "rating": 2,
+        "date": "2026-12-08",
+        "severity": "high",
+        "text": "cricbuzz is best than this .app is very slow ... scorecard is very slow \ud83e\udd71\ud83d\udc4e\ud83d\udc4e."
+      },
+      {
+        "review_id": "r_0c05b2254a",
+        "source": "similar_app",
+        "app": "in.cricketexchange.app.cricketexchange",
+        "rating": 1,
+        "date": "2026-12-22",
+        "severity": "medium",
+        "text": "bhai app install mat karo bahot break deta hai aur time bahot leta hai"
+      },
+      {
+        "review_id": "r_bab7369388",
+        "source": "similar_app",
+        "app": "com.cricbuzz.android",
+        "rating": 2,
+        "date": "2026-12-14",
+        "severity": "medium",
+        "text": "performed very bad and slow information are not completed show"
+      },
+      {
+        "review_id": "r_f4005de925",
+        "source": "similar_app",
+        "app": "com.cricbuzz.android",
+        "rating": 1,
+        "date": "2026-12-01",
+        "severity": "medium",
+        "text": "Slow Server Also taking to much to refresh"
+      },
+      {
+        "review_id": "r_9d48ab96c6",
+        "source": "similar_app",
+        "app": "com.cricbuzz.android",
+        "rating": 1,
+        "date": "2026-12-01",
+        "severity": "medium",
+        "text": "small cricbuzz no fastest this app"
+      },
+      {
+        "review_id": "r_df36f4a0d5",
+        "source": "similar_app",
+        "app": "com.cricbuzz.android",
+        "rating": 2,
+        "date": "2026-12-06",
+        "severity": "medium",
+        "text": "want to updated fastly properly want to improve more and more"
+      },
+      {
+        "review_id": "r_a580cff2e3",
+        "source": "similar_app",
+        "app": "in.cricketexchange.app.cricketexchange",
+        "rating": 3,
+        "date": "2026-12-16",
+        "severity": "medium",
+        "text": "kam internet par bahut time leta load hone me"
+      }
+    ]
+  },
+  {
+    "cluster_id": "C27",
+    "name": "Home Screen Widget and Light Mode Requests",
+    "action": "Develop a comprehensive home screen widget and add a light mode display option.",
+    "reviews": 2,
+    "score": 3.41,
+    "sd_live_pain": 3.41,
+    "competitor_pain": 0.0,
+    "competitor_pain_used": 0.0,
+    "dominant_issue": "missing_feature",
+    "worst_severity": "medium",
+    "severity_mix": {
+      "medium": 2
+    },
+    "sd_live_reviews": 2,
+    "similar_app_reviews": 0,
+    "avg_rating": 3.0,
+    "thumbs_up": 9,
+    "latest": "2026-11-21",
+    "features": [
+      "app_general"
+    ],
+    "sports": [
+      "unspecified"
+    ],
+    "review_ids": [
+      "r_9d42aa5a09",
+      "r_7c7be6f45d"
+    ],
+    "share_of_pain": 5.0,
+    "eligible": true,
+    "rank": 4,
+    "why": "SD Live pain 3.41 from 2 SD Live reviews, plus 0.0 confirmed by 0 similar-app reviews (competitor pain 0.0, capped at 1.0x SD Live). Worst severity medium, avg 3.0 stars, latest 2026-11-21. Severity mix: {'medium': 2}.",
+    "evidence": [
+      {
+        "review_id": "r_9d42aa5a09",
+        "source": "sd_live",
+        "app": "com.sportsdunia_app",
+        "rating": 3,
+        "date": "2026-11-21",
+        "severity": "medium",
+        "text": "\u2753Please provide a comprehensive and detailed home screen widget. Home screen widgets are essential and very useful. Thanks."
+      },
+      {
+        "review_id": "r_7c7be6f45d",
+        "source": "sd_live",
+        "app": "com.sportsdunia_app",
+        "rating": 3,
+        "date": "2026-09-24",
+        "severity": "medium",
+        "text": "Good but can be Great. Please let the users decide which mode they want (dark or light) as I am not a fan of dark mode. Also, need information about streaming services on which the particular match is streaming live. Just like how they have in CricBuzz."
+      }
+    ]
+  },
+  {
+    "cluster_id": "C32",
+    "name": "Missing Football, Tennis, and Basketball Coverage",
+    "action": "Expand multi-sport support by adding comprehensive football, tennis, and basketball data.",
+    "reviews": 2,
+    "score": 1.32,
+    "sd_live_pain": 0.81,
+    "competitor_pain": 0.51,
+    "competitor_pain_used": 0.51,
+    "dominant_issue": "missing_feature",
+    "worst_severity": "medium",
+    "severity_mix": {
+      "medium": 2
+    },
+    "sd_live_reviews": 1,
+    "similar_app_reviews": 1,
+    "avg_rating": 2.5,
+    "thumbs_up": 18,
+    "latest": "2026-09-06",
+    "features": [
+      "app_general"
+    ],
+    "sports": [
+      "football",
+      "both"
+    ],
+    "review_ids": [
+      "r_87e33ccd6c",
+      "r_2dd6b7e03f"
+    ],
+    "share_of_pain": 1.9,
+    "eligible": true,
+    "rank": 5,
+    "why": "SD Live pain 0.81 from 1 SD Live reviews, plus 0.51 confirmed by 1 similar-app reviews (competitor pain 0.51, capped at 1.0x SD Live). Worst severity medium, avg 2.5 stars, latest 2026-09-06. Severity mix: {'medium': 2}.",
+    "evidence": [
+      {
+        "review_id": "r_87e33ccd6c",
+        "source": "sd_live",
+        "app": "com.sportsdunia_app",
+        "rating": 4,
+        "date": "2026-09-02",
+        "severity": "medium",
+        "text": "The application is really good. However, most of us are also interested in tennis and basketball, so could you please include these two sports as well? We are expecting the application to support cricket, football, basketball, and tennis, along with an odds tracker, similar to the one currently available for football in the application. Thanks for this wonderful work! \ud83d\ude4c"
+      },
+      {
+        "review_id": "r_2dd6b7e03f",
+        "source": "similar_app",
+        "app": "com.july.cricinfo",
+        "rating": 1,
+        "date": "2026-09-06",
+        "severity": "medium",
+        "text": "football ke baare me info nahi ha"
+      }
+    ]
+  }
+]

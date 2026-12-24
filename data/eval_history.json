@@ -1,0 +1,23 @@
+{
+  "v1 (openai/gpt-oss-120b)": {
+    "issue_type": 73.3,
+    "feature": 63.3,
+    "sport": 90.0,
+    "severity": 56.7,
+    "all_four_exact": 33.3
+  },
+  "v2 (openai/gpt-oss-120b)": {
+    "issue_type": 83.3,
+    "feature": 90.0,
+    "sport": 90.0,
+    "severity": 66.7,
+    "all_four_exact": 53.3
+  },
+  "v2 (gemini-2.5-flash)": {
+    "issue_type": 86.7,
+    "feature": 93.3,
+    "sport": 93.3,
+    "severity": 83.3,
+    "all_four_exact": 66.7
+  }
+}

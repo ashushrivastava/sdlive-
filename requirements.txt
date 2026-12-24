@@ -1,0 +1,7 @@
+anthropic>=2.25
+google-play-scraper>=1.2.7
+streamlit>=1.40
+pandas>=2.2
+pyyaml>=6.0
+fastapi>=0.115
+uvicorn[standard]>=0.30

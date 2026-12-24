@@ -144,6 +144,19 @@ body { margin: 0; min-width: 320px; }
 .comment-dev { border-left: 3px solid var(--sim); }
 .comment-head { margin-bottom: 2px; }
 
+/* problem cards and triage rules */
+.pcard { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--surface); }
+.pcard-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.pcard-title { font-weight: 650; font-size: 15px; }
+.pcard-facts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0 0; }
+.pcard-facts div { display: flex; flex-direction: column; gap: 2px; }
+.pcard-facts dt { font-size: 11px; color: var(--ink-3); }
+.pcard-facts dd { margin: 0; font-size: 13px; }
+.rules { margin-bottom: 16px; }
+.rules summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.rules ol { margin: 8px 0; padding-left: 20px; line-height: 1.6; }
+.rules p { margin: 10px 0 0; }
+
 @media (max-width: 900px) {
   .formlabel { width: 100%; }
   .board-detail { padding-left: 0; }

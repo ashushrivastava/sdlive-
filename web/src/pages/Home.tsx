@@ -5,15 +5,17 @@ import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAx
 import { api, useApi } from '../api'
 import { PageHead, SeverityTag, SourceTag, Stars, Stat } from '../components'
 import { APP_LABEL, C, pretty } from '../theme'
+import { ProblemCard } from '../singles'
 
 type Raw = { review_id: string; app: string; source: string; rating: number; date: string; text: string; words: number
   triage: 'routine' | 'analyse'; triage_reason: string; template_dup_count: number }
-type Res = { review_id: string; source: string; app: string; rating: number; text: string; english_gist?: string
+type Res = { review_id: string; source: string; app: string; rating: number; date: string; text: string; english_gist?: string
   language?: string; issue_type: string; feature: string; sport: string; severity: string; needs_reply: boolean
   is_spam: boolean; sarcasm: boolean; injection_attempt: boolean; needs_human_check: boolean; problem?: string; tagged_by: string }
 type Prog = { status: string; step: string; batch_size?: number; total?: number; routine?: number; to_analyse: number
   analysed: number; batches_done?: number; batches_total?: number; log: string[]; message?: string; updated?: string }
-type WS = { options: { fetch_options: number[]; competitor_options: number[]; batch_options: number[]; default_batch: number }
+type WS = { options: { fetch_options: number[]; competitor_options: number[]; batch_options: number[]; default_batch: number
+    routine_min_rating: number; routine_max_words: number; risk_words: string[] }
   similar_apps: string[]; fetched: { at: string; sd: number; apps: string[]; per_app: number } | null
   progress: Prog | null; running: boolean; raw: Raw[]; results: Res[] }
 
@@ -149,11 +151,13 @@ export default function Home({ onChange }: { onChange: () => void }) {
         </div>
       </div>
 
+      <TriageRules o={data.options} />
+
       {raw.length > 0 && (
         <>
           <div className="stats">
             <Stat value={raw.length} label="Reviews fetched" note={`${raw.filter(r => r.source === 'sd_live').length} SD Live`} />
-            <Stat value={routine} label="Routine, no AI needed" note="Short, no warning words" />
+            <Stat value={routine} label="Routine, no AI needed" note={`${data.options.routine_min_rating}+ stars, short, no risk words`} />
             <Stat value={toAnalyse} label="Sent to the AI" />
             <Stat value={data.results.filter(r => r.tagged_by === 'ai').length} label="Analysed so far" />
             <Stat value={<span style={{ color: attention.length ? '#b3261e' : undefined }}>{attention.length}</span>} label="Need attention" note="Critical, high, or need a reply" />
@@ -191,10 +195,43 @@ export default function Home({ onChange }: { onChange: () => void }) {
               { title: 'Date', dataIndex: 'date', width: 105 },
             ]} />
 
+          {data.results.length > 0 && <Problems results={data.results} />}
           {data.results.length > 0 && <Charts results={data.results} />}
         </>
       )}
     </>
+  )
+}
+
+function TriageRules({ o }: { o: WS['options'] }) {
+  return (
+    <details className="panel rules">
+      <summary><b>How reviews are sorted before the AI</b> <span className="muted">Which reviews skip the AI, and why</span></summary>
+      <p>A review skips the AI and is tagged by rule only if <b>all three</b> are true:</p>
+      <ol>
+        <li>It is rated <b>{o.routine_min_rating} or 5 stars</b>. Every 1 to {o.routine_min_rating - 1} star review goes to the AI, however short, so "bad app" at 1 star is always read.</li>
+        <li>It has <b>{o.routine_max_words} words or fewer</b>, like "nice app" or "super".</li>
+        <li>It contains <b>none of these warning words</b>: {o.risk_words.join(', ')}. So "worst" or "ads" at 5 stars still goes to the AI.</li>
+      </ol>
+      <p className="muted" style={{ marginBottom: 0 }}>Routine reviews are tagged as praise with no severity. They can't name a problem in so few words, so the AI would add nothing but cost.
+        The rules live in config.yaml under workspace.</p>
+    </details>
+  )
+}
+
+function Problems({ results }: { results: Res[] }) {
+  const order = ['critical', 'high', 'medium', 'low', 'none']
+  const found = results.filter(r => r.tagged_by === 'ai' && !['praise', 'spam_irrelevant'].includes(r.issue_type) && (r.problem || '').trim())
+    .sort((a, b) => Number(b.source === 'sd_live') - Number(a.source === 'sd_live') || order.indexOf(a.severity) - order.indexOf(b.severity))
+  const sd = found.filter(r => r.source === 'sd_live').length
+  return (
+    <div className="panel" style={{ marginTop: 20 }}>
+      <h2>Every problem found ({found.length})</h2>
+      <p className="panel-sub">{sd} from SD Live, {found.length - sd} from similar apps. Each one is listed, even if only one review mentions it. SD Live first, worst first.</p>
+      {found.length ? <div style={{ display: 'grid', gap: 10 }}>
+        {found.map(r => <ProblemCard key={r.review_id} title={r.problem || pretty(r.issue_type)} r={{ ...r, date: r.date || '' } as never} />)}
+      </div> : <p className="muted">The AI found no problems in this batch: the reviews it read were praise or spam.</p>}
+    </div>
   )
 }
 

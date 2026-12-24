@@ -29,18 +29,21 @@ W = CFG.get("workspace", {})
 
 # ---------- triage (no AI)
 def triage(df: pd.DataFrame) -> pd.DataFrame:
-    """routine = very short and no risk word; everything else goes to the AI."""
+    """routine = rated 4 or 5 stars, very short, and no risk word. Everything else goes to the AI,
+    so a short low-star review such as "bad app" is always read by the AI."""
     words = [w.lower() for w in W.get("risk_words", [])]
     pat = re.compile(r"\b(" + "|".join(re.escape(w) for w in words) + r")", re.I) if words else None
     out = df.copy()
     n = out["text"].fillna("").str.split().str.len().fillna(0)
     risky = out["text"].fillna("").map(lambda t: bool(pat.search(t)) if pat else False)
-    routine = (n <= W.get("routine_max_words", 3)) & ~risky
+    happy = out["rating"] >= W.get("routine_min_rating", 4)
+    routine = happy & (n <= W.get("routine_max_words", 3)) & ~risky
     out["triage"] = routine.map({True: "routine", False: "analyse"})
     out["triage_reason"] = [
-        "Empty review" if k == 0 else f"{int(k)} word{'s' if k != 1 else ''}, no risk words" if r
+        (f"{int(st)} stars, {'no text' if k == 0 else f'{int(k)} word' + ('s' if k != 1 else '')}, no risk words") if r
+        else f"{int(st)} star{'s' if st != 1 else ''}: low ratings always go to the AI" if not h
         else "Mentions a risk word" if rk else "Has enough detail"
-        for k, r, rk in zip(n, routine, risky)]
+        for k, st, r, rk, h in zip(n, out["rating"], routine, risky, happy)]
     return out
 
 
@@ -140,9 +143,12 @@ def run(batch: int):
     try:
         top = cluster_rank.run()
         st["log"].append(f"Grouped problems; {len(top)} ranked actions")
-        if not top:
-            st["message"] = ("No problem met the ranking bar (a group needs 2+ reviews, at least one from SD Live). "
-                             "Fetch more SD Live reviews, or add similar apps, and run again.")
+        singles = json.loads((DATA / "single_reports.json").read_text(encoding="utf-8")) \
+            if (DATA / "single_reports.json").exists() else []
+        if singles:
+            st["log"].append(f"{len(singles)} problem{'s' if len(singles) != 1 else ''} reported by a single SD Live review (listed on Home and Top 5)")
+        if not top and not singles:
+            st["message"] = "No SD Live problems found in these reviews."
     except Exception as e:  # e.g. nothing to group in a tiny fetch
         st["log"].append(f"Grouping skipped: {str(e)[:120]}")
     st["step"] = "Drafting replies"

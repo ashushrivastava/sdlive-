@@ -151,8 +151,32 @@ def rank(cfg: dict | None = None) -> list[dict]:
         c["evidence"] = ev[["review_id", "source", "app", "rating", "date", "severity", "text"]].head(8).to_dict("records")
         top.append(c)
     (DATA / "top_actions.json").write_text(json.dumps(top, indent=2, default=str), encoding="utf-8")
-    print(f"[rank] {len(cl)} groups, {int(cl['eligible'].sum())} eligible; top {len(top)} -> data/top_actions.json")
+    singles = _single_reports(cl, df, r)
+    print(f"[rank] {len(cl)} groups, {int(cl['eligible'].sum())} eligible; top {len(top)} -> data/top_actions.json; "
+          f"{len(singles)} single SD Live reports -> data/single_reports.json")
     return top
+
+
+def _single_reports(cl: pd.DataFrame, df: pd.DataFrame, r: dict) -> list[dict]:
+    """Problems only one SD Live review mentions. Too thin for the top 5, but never hidden: listed with detail."""
+    one = cl[(cl["reviews"] < r["min_cluster_size"]) & (cl["sd_live_reviews"] >= 1)
+             & ~cl["dominant_issue"].isin(r.get("not_actionable", []))]
+    cols = ["review_id", "source", "app", "rating", "date", "severity", "issue_type", "feature", "sport", "language",
+            "text", "english_gist", "problem", "app_version", "weight"]
+    out = []
+    for c in one.to_dict("records"):
+        rev = df[df["review_id"].isin(c["review_ids"])]
+        rev = rev[[k for k in cols if k in rev.columns]].fillna("").to_dict("records")
+        first = rev[0] if rev else {}
+        out.append({
+            "cluster_id": c["cluster_id"],
+            "name": c["name"] if c["name"] != "(ungrouped)" else (str(first.get("problem", "")) or "Single report"),
+            "action": c["action"] or "Check this report and decide whether it needs a fix.",
+            "score": c["score"], "worst_severity": c["worst_severity"], "dominant_issue": c["dominant_issue"],
+            "reviews": rev,
+        })
+    (DATA / "single_reports.json").write_text(json.dumps(out, indent=2, default=str, ensure_ascii=False), encoding="utf-8")
+    return out
 
 
 def run() -> list[dict]:

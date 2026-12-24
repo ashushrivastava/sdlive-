@@ -11,3 +11,4 @@ data/runs/
 data/backlog.json
 data/*.tmp
 .claude/
+data/rank_log.txt

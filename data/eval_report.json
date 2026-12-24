@@ -148,29 +148,29 @@
     "provider": "gemini",
     "model": "gemini-2.5-flash",
     "reviews_processed": 489,
-    "api_calls": 13,
-    "tokens_in": 54523,
-    "tokens_out": 72157,
+    "api_calls": 31,
+    "tokens_in": 89290,
+    "tokens_out": 102729,
     "tokens_per_1000_reviews": {
-      "in": 111498,
-      "out": 147560
+      "in": 182597,
+      "out": 210079
     },
     "usd_per_1000_reviews_by_model_at_list_price": {
-      "gemini-2.5-flash": 0.402,
-      "openai/gpt-oss-120b": 0.142,
-      "openai/gpt-oss-20b": 0.072,
-      "claude-opus-5-6": 3.397,
-      "claude-sonnet-5-6": 1.699,
-      "claude-haiku-5-5": 0.085
+      "gemini-2.5-flash": 0.58,
+      "openai/gpt-oss-120b": 0.209,
+      "openai/gpt-oss-20b": 0.107,
+      "claude-opus-5-6": 4.932,
+      "claude-sonnet-5-6": 2.466,
+      "claude-haiku-5-5": 0.123
     },
-    "this_run_usd_at_list_price": 0.197,
+    "this_run_usd_at_list_price": 0.284,
     "note": "Run on a free tier, so actual spend was $0; list prices for Gemini 2.5 Flash are unverified.",
-    "api_seconds_per_tag_batch": 13.0,
-    "pure_api_minutes_per_1000_reviews": 5.2,
+    "api_seconds_per_tag_batch": 9.4,
+    "pure_api_minutes_per_1000_reviews": 9.2,
     "by_step_calls": {
-      "cluster": 2,
-      "reply": 1,
-      "tag": 10
+      "cluster": 5,
+      "reply": 2,
+      "tag": 24
     }
   }
 }

@@ -1,4 +1,7 @@
 review_id,app,rating,date,text,thumbs_up,app_version,has_dev_reply,words,source,template_dup_count
+r_8e8bfdba8f,com.sportsdunia_app,5,2026-12-23,best app playstor,0,1.0.291,False,3,sd_live,1
+r_329a4bf61b,com.sportsdunia_app,5,2026-12-23,super,0,1.0.291,False,1,sd_live,1
+r_7e91020acd,com.sportsdunia_app,5,2026-12-23,It is good app,0,1.0.291,False,4,sd_live,1
 r_c376108d60,com.sportsdunia_app,4,2026-12-20,good app,0,1.0.291,False,2,sd_live,1
 r_d353a9020e,com.sportsdunia_app,5,2026-12-20,Explore the app and have fun,0,1.0.291,False,6,sd_live,1
 r_abe399c658,com.sportsdunia_app,4,2026-12-20,this is very nice application and easy to use .,0,,False,10,sd_live,1
@@ -492,7 +495,7 @@ r_dbec96d6dd,com.sportsdunia_app,5,2026-12-11,Best app,0,,False,2,sd_live,1
 r_d74bf7528f,com.sportsdunia_app,5,2026-12-11,✨😊🌷,0,,False,1,sd_live,1
 r_d055f875f5,com.sportsdunia_app,2,2026-12-10,ok ok app,0,1.0.283,False,3,sd_live,1
 r_f3a325c905,com.sportsdunia_app,5,2026-12-10,good ap,0,1.0.283,False,2,sd_live,1
-r_0cef1c868e,com.sportsdunia_app,5,2026-12-10,"Great app for fast and accurate live sports scores with real time match updates. The interface is clean, smooth, and very easy to navigate",29,1.0.283,False,24,sd_live,2
+r_0cef1c868e,com.sportsdunia_app,5,2026-12-10,"Great app for fast and accurate live sports scores with real time match updates. The interface is clean, smooth, and very easy to navigate",33,1.0.283,False,24,sd_live,2
 r_fdc19bb8a1,com.sportsdunia_app,5,2026-12-10,Good callouts,0,,False,2,sd_live,1
 r_ed1c0db7e0,com.sportsdunia_app,5,2026-12-10,bahut achcha app hai,0,,False,4,sd_live,1
 r_5b920061f6,com.sportsdunia_app,5,2026-12-10,good app,0,,False,2,sd_live,1
@@ -567,7 +570,7 @@ r_3d8f9d8ead,com.sportsdunia_app,5,2026-12-09,nice app 👍👍👍👍👍👍�
 r_dda14662c5,com.sportsdunia_app,5,2026-12-09,this app is very good I like this app,0,,False,9,sd_live,1
 r_16e406590c,com.sportsdunia_app,5,2026-12-09,very good app,0,,False,3,sd_live,1
 r_6f33c5a2c6,com.sportsdunia_app,5,2026-12-09,good,0,,False,1,sd_live,1
-r_520be9f41f,com.sportsdunia_app,5,2026-12-09,"Great app for fast and accurate live sports scores with real time match updates. The interface is clean,smooth,and very easy to navigate",34,1.0.283,False,22,sd_live,2
+r_520be9f41f,com.sportsdunia_app,5,2026-12-09,"Great app for fast and accurate live sports scores with real time match updates. The interface is clean,smooth,and very easy to navigate",35,1.0.283,False,22,sd_live,2
 r_4fb205b12f,com.sportsdunia_app,5,2026-12-09,excellent 👍👍,0,1.0.283,False,2,sd_live,1
 r_b4f44efe91,com.sportsdunia_app,5,2026-12-09,this is very good app,0,1.0.283,False,5,sd_live,1
 r_d100639377,com.sportsdunia_app,5,2026-12-09,it is too useful application,0,,False,5,sd_live,1
@@ -2960,6 +2963,7 @@ r_163e750cc9,com.sportsdunia_app,5,2026-02-02,Perfect app for sports lovers with
 r_4c11f2a7df,com.sportsdunia_app,5,2026-02-02,"Really impressed with the SD Live App! The app runs smoothly without glitches, the interface is easy to use, and the content is engaging and well-organized. It delivers exactly what it promises. Great job by the team!",1,1.0.54,False,37,sd_live,1
 r_aa046247ca,com.sportsdunia_app,5,2026-02-02,loved the smoothness of the app UI,0,,False,7,sd_live,1
 r_fac14eac99,com.sportsdunia_app,5,2026-01-25,amazing UI! high speed data! loved it,5,1.0.54,False,7,sd_live,1
+r_38e166bf85,com.cricbuzz.android,2,2026-12-23,"too many ads, if you are providing banners on every corner of the page, then what is the point to bombarding the full screen ads ?",0,16.13.01,False,26,similar_app,1
 r_f0cf1b121e,com.cricbuzz.android,1,2026-12-22,Don't install this app. 90% space covered by advertisements.,0,16.13.01,False,9,similar_app,1
 r_3cabcdcf7c,com.cricbuzz.android,1,2026-12-22,Please add a search option to this application so that you can find a match quickly.,0,16.13.01,False,16,similar_app,1
 r_8009c8e072,com.cricbuzz.android,1,2026-12-22,bad 😞 app not installed everyone because open player profile given match history profile,0,,False,14,similar_app,1
@@ -2998,7 +3002,7 @@ r_cba5280e41,com.cricbuzz.android,3,2026-12-11,The writing overlaps and hard to 
 r_58a276f661,com.cricbuzz.android,2,2026-12-10,india ka Match ko full priority do.india ka match 2 din pahle dikhate ho ek india upcoming match ka category bana do waha se pata chal jay.mujhe google se information lena parta hai fir fyda kya es application ko mob me jagah dene se .. pls improve karo,0,,False,48,similar_app,1
 r_98a99db2d7,com.cricbuzz.android,1,2026-12-09,always the latest news about Bangladesh posted. Looks like the team is concerned about other countries news,0,16.12.00,False,17,similar_app,1
 r_189a88576f,com.cricbuzz.android,1,2026-12-09,"every week updates,cricbuzz has ruined itself with updates and ads",1,16.12.00,False,10,similar_app,1
-r_e75fe34a30,com.cricbuzz.android,1,2026-12-09,"i understand they make money from ads, thats only way they can continue doing what they do. but most of their ads - that cover content - and like are on screen when you open the app, are largely inappropriate. with no ability share feedback that a particular ad was inappropriate.",14,16.12.00,False,51,similar_app,1
+r_e75fe34a30,com.cricbuzz.android,1,2026-12-09,"i understand they make money from ads, thats only way they can continue doing what they do. but most of their ads - that cover content - and like are on screen when you open the app, are largely inappropriate. with no ability share feedback that a particular ad was inappropriate.",15,16.12.00,False,51,similar_app,1
 r_3d920b3cb9,com.cricbuzz.android,1,2026-12-09,"Why am I being shown ads when I am paying for the subscription? And that too while the game is in progress, missing the action?",0,,False,25,similar_app,1
 r_85e8b6249e,com.cricbuzz.android,1,2026-12-09,"The recent ads of x rated apps should be removed as kids also use CB. Moreover, I like the app and it's functionality. The only problem here is with the stats data. Firstly- there is no stats whatsoever for women cricket teams (that's a shame) Secondly - No stats for first class cricketers on your app does not have data for Indian team forget about foreign players first class records. (Eg. How did Indian players do in Ranji etc and English County) I hope these things get incorporated in the App",0,5.03.05,False,91,similar_app,1
 r_a3e8382c16,com.cricbuzz.android,2,2026-12-09,too much of adds have made this app an mess,1,,False,10,similar_app,1
@@ -3019,7 +3023,6 @@ r_29f6e3d908,com.cricbuzz.android,1,2026-11-30,"this app used to be fantastic. y
 r_abedfe3de5,com.cricbuzz.android,1,2026-11-29,good app ruined by ads..don't waste your time,1,16.12.00,False,8,similar_app,1
 r_4f13b8cbc7,com.cricbuzz.android,3,2026-11-29,I am a paid subscriber but I not able to log in using my registered mobile number.,0,16.12.00,False,17,similar_app,1
 r_07d8999f17,com.cricbuzz.android,2,2026-11-29,"Great app for checking live cricket scores, though the automatic video playback on launch is frustrating. Closing or exiting full-screen videos also feels clunky. Please add an option in the settings to disable autoplay so users can simply check scores without interruptions.",22,16.12.00,False,42,similar_app,1
-r_bd62ee6a5e,com.cricbuzz.android,1,2026-11-29,No domestic games update or any news Needed records of Indian domestic players but this app does not provide any thing and also still searching for Syed Mushtaq Ali trophy match No update or schedule it's useless app for domestic games in India,3,16.12.00,False,43,similar_app,1
 r_37766713e5,in.cricketexchange.app.cricketexchange,1,2026-12-23,"They themselves don't understand the game bro, what app to make, which one is fixing and which one is Bangladesh Dalal's game, publish all the games.🤣",0,26.03.10,False,26,similar_app,1
 r_2ff4b95d97,in.cricketexchange.app.cricketexchange,2,2026-12-23,please update karo aap ko new version quality k saath,0,26.03.12,True,10,similar_app,1
 r_0c05b2254a,in.cricketexchange.app.cricketexchange,1,2026-12-22,bhai app install mat karo bahot break deta hai aur time bahot leta hai,0,,True,14,similar_app,1
@@ -3140,8 +3143,13 @@ r_7691773ac2,com.july.cricinfo,1,2026-09-04,SA-A vs Ban-A match isn't covered. i
 r_2a448ca8fd,com.july.cricinfo,2,2026-09-03,"Many switched from Cricbuzz to Cricinfo to avoid the appalling, intrusive, and ridiculous non-skipable full-page advertisement. But alas! Cricinfo has now become just that as well. I guess, good luck to you if you choose to ignore users and go down this path!",9,26.08.18,False,43,similar_app,1
 r_942ac37e0a,com.july.cricinfo,1,2026-08-31,live bhi dikhao bas score card mat dikhao😂,0,26.08.18,False,8,similar_app,1
 r_e7b7b9a5f6,com.july.cricinfo,1,2026-08-27,app was good earlier but due to accessive adv score board is completely blocked for considerable time hence it doesn't make sense to use it,1,26.02.02,False,25,similar_app,1
-r_7bd267bed4,com.sofascore.results,3,2026-12-23,long time uses changing my old five star review like many many others. the ads are too much. and pro upgrades are far far far too expensive. Ive used this app for long enough id happily pay a small fee to remove annoying ads. that isn't even an option. only expensive subscriptions - which just aren't justifiable vs other free to use apps still a great app and I hope they fix the full screen ads/make a cheaper way to remove ads so I can keep using it,1,26.12.14,False,88,similar_app,1
-r_58a7d98ad2,com.sofascore.results,1,2026-12-22,why so many ad coming now,0,26.12.07,False,6,similar_app,1
+r_335ffd82ad,com.sofascore.results,1,2026-12-23,-1/10. it doesn't even let you see the live actual matches.,0,,True,11,similar_app,1
+r_86157de18c,com.sofascore.results,1,2026-12-23,match reviews are faked by sponshor company.,0,,True,7,similar_app,1
+r_b9fdfccfb3,com.sofascore.results,2,2026-12-23,"There are some issues with the app. Detailed notifications should be received along with a clear description of the live matches. Updating of the widget is also a big issue; the auto-updating of the widget should occur every minute. Otherwise, what is the use of a sports widget? Ads should be reduced in the app; only small banner ads are acceptable. Otherwise, the sports pages of the app look very congested.",0,,True,71,similar_app,1
+r_648cf19380,com.sofascore.results,1,2026-12-23,"was a good app but full screen unskippable ads with fake close buttons to trick you into opening them are just too annoying, and an ongoing subscription of £20 a month (lol) to remove them is just greedy",0,26.12.14,True,38,similar_app,1
+r_0e81cbb84d,com.sofascore.results,2,2026-12-23,"Please this recent update is the worst.why make it so complicated?you have taken away the ""matches""and replaced it with H2H.now it's so complicated.This sucks.",0,26.12.07,True,24,similar_app,1
+r_7bd267bed4,com.sofascore.results,3,2026-12-23,long time uses changing my old five star review like many many others. the ads are too much. and pro upgrades are far far far too expensive. Ive used this app for long enough id happily pay a small fee to remove annoying ads. that isn't even an option. only expensive subscriptions - which just aren't justifiable vs other free to use apps still a great app and I hope they fix the full screen ads/make a cheaper way to remove ads so I can keep using it,1,26.12.14,True,88,similar_app,1
+r_58a7d98ad2,com.sofascore.results,1,2026-12-22,why so many ad coming now,0,26.12.07,True,6,similar_app,1
 r_c535a205a5,com.sofascore.results,1,2026-12-22,"Sofascore is going into the wrong direction. Football is a sport of the people football is the biggest sport and that's all I watch and now I can't look at how many dribbles players made, the big chances created, shots on target, etc. I have to pay to see those stats now. I'm good with 1 ad a day it's not bad since it's only like 30 seconds max. Football is not meant to be sold. This app only cares about money.",0,26.12.07,True,82,similar_app,1
 r_2d25d65261,com.sofascore.results,3,2026-12-22,i hope you add more football games,0,26.12.07,True,7,similar_app,1
 r_7afb470f3d,com.sofascore.results,1,2026-12-21,You messed up a good app Why did you take away the ability to decide on which games to pin? The pinned matches clutter the app so much it's ugly,1,,True,30,similar_app,1
@@ -3195,8 +3203,3 @@ r_019702dea8,com.sofascore.results,3,2026-12-09,"it was great until recently whe
 r_44d180aba3,com.sofascore.results,2,2026-12-07,"Wrong scores, error-prone. Oftentimes I'd notice wrong scores, get notifications for phantom goals, boxscore is correct but the game score is wrong even several minutes after the fact. Just odd things I've never experienced with other apps.",4,26.11.23,True,37,similar_app,1
 r_2bd6c50797,com.sofascore.results,1,2026-12-06,Riddled with ads you can't move. Well done team. You may as well just take it off the store and the Internet.,1,,False,22,similar_app,1
 r_57f4bec52e,com.sofascore.results,3,2026-12-06,make odds available in the homepage page like flashscore,0,26.11.16,True,9,similar_app,1
-r_b44bca99c7,com.sofascore.results,1,2026-12-05,This was 5 star app. Now it have ads,2,26.11.23,True,9,similar_app,1
-r_bd720ecfa8,com.sofascore.results,1,2026-12-05,"Change the match layout so that both teams appear next to each other, separated by 'VS', with their logos and names aligned horizontally.",1,26.11.23,True,23,similar_app,1
-r_a6617f2405,com.sofascore.results,1,2026-12-05,"slow on the weekends, scores fail and late",2,26.11.23,True,8,similar_app,1
-r_0c2013cd55,com.sofascore.results,1,2026-12-04,"Ads are so annoying, the app became unusable because of the ads that pop up every second, I have deleted the app.",2,26.11.23,False,22,similar_app,1
-r_8f45b1a231,com.sofascore.results,3,2026-12-03,"My experience has been great. However, the reviews are always bias. You always give good, excellent ratings to certain players even when it was evident that they were not so good in the game. Yamal for example. I think you should be fair with your rating, star players or not.",0,26.11.23,True,50,similar_app,1

@@ -31,6 +31,7 @@ SEED = ROOT / "data_seed"
 DIST = ROOT / "web" / "dist"
 LOCK = DATA / "run.lock"
 LOG = DATA / "run_log.txt"
+RANK_LOG = DATA / "rank_log.txt"
 USERS = {  # username -> (password, role)
     "admin": (os.environ.get("ADMIN_PASSWORD", "admin@123"), "admin"),
     "prod": (os.environ.get("PROD_PASSWORD", "prod@123"), "pm"),
@@ -164,7 +165,8 @@ def actions():
     groups = []
     if cl is not None:
         groups = _records(cl.drop(columns=["review_ids"], errors="ignore"))
-    return {"top": top, "evidence": ev, "groups": groups, "ranking": _cfg()["ranking"]}
+    return {"top": top, "evidence": ev, "groups": groups, "ranking": _cfg()["ranking"],
+            "singles": _json("single_reports.json") or []}
 
 
 @app.get("/api/reviews", dependencies=[Depends(need(*STAFF))])
@@ -201,11 +203,26 @@ def quality():
 
 @app.get("/api/run/status", dependencies=[Depends(need(*STAFF))])
 def run_status():
-    lines = []
+    """The log of whichever run happened last: Home, Re-rank, or Re-run AI / full run."""
+    def lines(path):
+        text = path.read_text(encoding="utf-8", errors="replace").replace("\x00", "")
+        return [l.rstrip() for l in text.splitlines() if l.strip()]
+
+    found = []
     if LOG.exists():
-        text = LOG.read_text(encoding="utf-8", errors="replace").replace("\x00", "")
-        lines = [l.rstrip() for l in text.splitlines() if l.strip()][-25:]
-    return {"running": _running(), "log": lines}
+        found.append((LOG.stat().st_mtime, "Re-run AI or full run", lines(LOG)))
+    if RANK_LOG.exists():
+        found.append((RANK_LOG.stat().st_mtime, "Re-rank", lines(RANK_LOG)))
+    prog = WS / "progress.json"
+    if prog.exists():
+        p = json.loads(prog.read_text(encoding="utf-8"))
+        found.append((prog.stat().st_mtime, "Home run",
+                      p.get("log", []) + ([f"Note: {p['message']}"] if p.get("message") else [])))
+    if not found:
+        return {"running": _running(), "log": [], "source": None, "at": None}
+    at, source, log = max(found, key=lambda f: f[0])
+    return {"running": _running(), "log": log[-25:], "source": source,
+            "at": datetime.fromtimestamp(at).isoformat(sep=" ", timespec="minutes")}
 
 
 # ---------- write endpoints
@@ -244,6 +261,7 @@ def rerank(who: dict = Depends(need(*STAFF))):
     res = subprocess.run([sys.executable, "-m", "pipeline.cluster_rank", "--rank-only"], cwd=ROOT,
                          capture_output=True, text=True, encoding="utf-8", errors="replace",
                          env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    RANK_LOG.write_text(res.stdout + res.stderr, encoding="utf-8")
     if res.returncode != 0:
         raise HTTPException(500, (res.stdout + res.stderr)[-600:])
     return {"ok": True, "log": res.stdout[-600:]}
@@ -293,6 +311,9 @@ class Fetch(BaseModel):
 def workspace():
     cfg = _cfg()
     raw = pd.read_csv(WS / "raw.csv") if (WS / "raw.csv").exists() else None
+    if raw is not None:  # always show the current rules from config.yaml, not the ones at fetch time
+        from pipeline.workspace import triage
+        raw = triage(raw)
     res = pd.read_csv(WS / "results.csv") if (WS / "results.csv").exists() else None
     prog = json.loads((WS / "progress.json").read_text(encoding="utf-8")) if (WS / "progress.json").exists() else None
     if prog and prog.get("status") == "running" and not _running():

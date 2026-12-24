@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { api, type Meta } from '../api'
 import { PageHead } from '../components'
 
-type Status = { running: boolean; log: string[] }
+type Status = { running: boolean; log: string[]; source: string | null; at: string | null }
 
 export default function Run({ meta, onChange }: { meta: Meta | null; onChange: () => void }) {
   const { message } = App.useApp()
@@ -63,7 +63,9 @@ export default function Run({ meta, onChange }: { meta: Meta | null; onChange: (
         </div>
         <div className="panel">
           <h2>Run log</h2>
-          <p className="panel-sub">Last 25 lines, refreshed every 3 seconds</p>
+          <p className="panel-sub">{status?.source
+            ? <>Latest run: <b style={{ fontWeight: 600 }}>{status.source}</b>, {running ? 'in progress' : `last written ${status.at}`}. Last 25 lines, refreshed every 3 seconds.</>
+            : 'Last 25 lines, refreshed every 3 seconds'}</p>
           <div className="logbox" aria-live="polite">{status?.log.length ? status.log.join('\n') : 'No runs yet.'}</div>
         </div>
       </div>

@@ -75,8 +75,12 @@ workspace:
   competitor_options: [10, 25, 50]        # per similar app: newest low-rated reviews with some detail
   batch_options: [5, 10, 20]
   default_batch: 10
-  # Routine (no AI call): this short, with none of the risk words below. Saves tokens on "nice app", "good".
+  # Routine (no AI call) only if ALL are true: rated at least routine_min_rating stars, no more than
+  # routine_max_words words, and none of the risk words. Saves tokens on "nice app", "good".
+  # Any 1-3 star review goes to the AI, however short ("bad app" included).
+  routine_min_rating: 4
   routine_max_words: 3
   risk_words: [fraud, scam, fake, cheat, money, refund, paid, payment, withdraw, coin, reward, crash, hang,
                freeze, stuck, slow, lag, late, delay, wrong, bug, error, ads, add, login, otp, notification,
-               battery, uninstall, worst, not working, band, bekar, bakwas, dhoka, paisa, ganda]
+               battery, uninstall, worst, not working, band, bekar, bakwas, dhoka, paisa, ganda,
+               bad, poor, useless, waste, problem, issue, hate, kharab, faltu, ghatiya]

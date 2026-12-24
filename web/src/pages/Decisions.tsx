@@ -4,8 +4,9 @@ import { useApi, type Action, type BacklogItem, type Review, type Role } from '.
 import { PageHead, PainBar, SeverityTag, SourceTag, Stars } from '../components'
 import { pretty } from '../theme'
 import { NewItemModal, STATUS_LABEL } from './Board'
+import { SingleReports, type Single } from '../singles'
 
-type Resp = { top: Action[]; evidence: Review[]; groups: Record<string, unknown>[]; ranking: Record<string, any> }
+type Resp = { top: Action[]; evidence: Review[]; groups: Record<string, unknown>[]; ranking: Record<string, any>; singles: Single[] }
 
 export default function Decisions({ role }: { role: Role }) {
   const { data, error, loading } = useApi<Resp>('actions')
@@ -19,7 +20,12 @@ export default function Decisions({ role }: { role: Role }) {
 
   if (loading) return <Skeleton active paragraph={{ rows: 10 }} />
   if (error) return <Alert type="error" showIcon title={error} />
-  if (!data?.top.length) return <Empty description="No ranked actions in the latest run. A problem needs 2 or more reviews, at least one from SD Live. Fetch more reviews on Home and run again." />
+  if (!data?.top.length && !data?.singles?.length) return <Empty description="No SD Live problems in the latest run. Fetch more reviews on Home and run again." />
+  if (!data) return null
+  const addSingle = (s: Single) => setAdding({
+    cluster_id: s.cluster_id, name: s.name, action: s.action, worst_severity: s.worst_severity, score: s.score,
+    review_ids: s.reviews.map(r => r.review_id),
+  } as Action)
 
   const r = data.ranking
   return (
@@ -36,7 +42,9 @@ export default function Decisions({ role }: { role: Role }) {
           </div>
         }
       />
-      <div className="board">
+      {!data.top.length && <Alert type="info" showIcon style={{ marginBottom: 16 }}
+        title="No problem has 2 or more reviews yet, so nothing is ranked. The single reports below are every problem found." />}
+      <div className="board" style={{ display: data.top.length ? undefined : 'none' }}>
         {data.top.map(a => {
           const isOpen = open === a.cluster_id
           const ev = a.review_ids.map(id => byId[id]).filter(Boolean)
@@ -86,6 +94,7 @@ export default function Decisions({ role }: { role: Role }) {
           )
         })}
       </div>
+      <SingleReports items={data.singles || []} onAdd={role !== 'dev' ? addSingle : undefined} onBoard={onBoard} />
       <GroupsTable groups={data.groups} />
       <NewItemModal open={!!adding} onClose={() => setAdding(null)} onCreated={() => { setAdding(null); backlog.reload() }}
         preset={adding ? {
